@@ -92,34 +92,45 @@
               placeholder="Buscar por nome ou número"
               aria-label="Buscar Pokémon"
           /></label>
-          <select class="sel" id="fgen" aria-label="Filtrar por região">
-            <option value="kanto">Kanto (1–151)</option>
-            <option value="all">Todos (1–386)</option>
-            <option value="johto">Johto (152–251)</option>
-            <option value="hoenn">Hoenn (252–386)</option>
-          </select>
-          <select class="sel" id="fhab" aria-label="Filtrar por hábitat">
-            <option value="">Todos os hábitats</option>
-            <option value="3">Campo</option>
-            <option value="2">Floresta</option>
-            <option value="9">Beira d'água</option>
-            <option value="7">Mar</option>
-            <option value="4">Montanha</option>
-            <option value="1">Caverna</option>
-            <option value="6">Terreno acidentado</option>
-            <option value="8">Cidade</option>
-            <option value="5">Raro</option>
-          </select>
-          <select class="sel" id="fsort" aria-label="Ordenar">
-            <option value="no">Nº</option>
-            <option value="name">Nome</option>
-            <option value="bst">Total de status</option>
-            <option value="atk">Ataque</option>
-            <option value="spa">Ataque Especial</option>
-            <option value="spe">Velocidade</option>
-            <option value="def">Defesa</option>
-          </select>
-          <label class="chk"><input type="checkbox" id="favail" /> Só obtíveis na versão</label>
+          <button
+            class="ftoggle"
+            id="ftoggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="filters"
+          >
+            Filtros<span class="fcount" id="fcount" hidden></span>
+          </button>
+          <div class="filters" id="filters">
+            <select class="sel" id="fgen" aria-label="Filtrar por região">
+              <option value="kanto">Kanto (1–151)</option>
+              <option value="all">Todos (1–386)</option>
+              <option value="johto">Johto (152–251)</option>
+              <option value="hoenn">Hoenn (252–386)</option>
+            </select>
+            <select class="sel" id="fhab" aria-label="Filtrar por hábitat">
+              <option value="">Todos os hábitats</option>
+              <option value="3">Campo</option>
+              <option value="2">Floresta</option>
+              <option value="9">Beira d'água</option>
+              <option value="7">Mar</option>
+              <option value="4">Montanha</option>
+              <option value="1">Caverna</option>
+              <option value="6">Terreno acidentado</option>
+              <option value="8">Cidade</option>
+              <option value="5">Raro</option>
+            </select>
+            <select class="sel" id="fsort" aria-label="Ordenar">
+              <option value="no">Nº</option>
+              <option value="name">Nome</option>
+              <option value="bst">Total de status</option>
+              <option value="atk">Ataque</option>
+              <option value="spa">Ataque Especial</option>
+              <option value="spe">Velocidade</option>
+              <option value="def">Defesa</option>
+            </select>
+            <label class="chk"><input type="checkbox" id="favail" /> Só obtíveis na versão</label>
+          </div>
         </div>
         <div class="tchips" id="tchips" role="group" aria-label="Filtrar por tipo"></div>
         <p class="count" id="dexcount"></p>

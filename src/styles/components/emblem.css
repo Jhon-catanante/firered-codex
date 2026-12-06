@@ -1,0 +1,70 @@
+/* Emblema de status (cristal hexagonal) e rótulo de perfil dos cards. */
+.stat-emblem {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.22));
+}
+.stat-emblem .se-limit {
+  fill: none;
+  stroke: #fff;
+  stroke-opacity: 0.32;
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+.stat-emblem .se-shape {
+  fill: #fff;
+  fill-opacity: 0.3;
+  stroke: #fff;
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+.stat-emblem .se-facets line {
+  stroke: #fff;
+  stroke-opacity: 0.55;
+  stroke-width: 1;
+}
+.stat-emblem .se-core {
+  fill: #fff;
+  fill-opacity: 0.75;
+}
+.stat-emblem .se-dots circle {
+  fill: #fff;
+}
+
+/* No card, o emblema substitui o círculo com o ícone do tipo. */
+.card .art .emb {
+  width: 84px;
+  height: 84px;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.card .art .emb svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.22));
+}
+.card .art {
+  height: 112px;
+}
+
+.card .role {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--c) 70%, var(--ink));
+}
+.card .role::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  rotate: 45deg;
+  border-radius: 2px;
+  background: var(--c);
+}
