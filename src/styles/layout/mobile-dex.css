@@ -1,0 +1,120 @@
+/* Pokédex no celular: banner compacto, busca fixa e filtros recolhíveis. */
+.ftoggle {
+  display: none;
+}
+.filters {
+  display: contents;
+}
+
+@media (max-width: 640px) {
+  #dex .banner {
+    min-height: 0;
+    margin-bottom: 14px;
+  }
+  #dex .banner-txt {
+    padding: 16px 18px 18px;
+  }
+  #dex .banner .h1 {
+    font-size: 26px;
+    margin: 2px 0 8px;
+  }
+  #dex .banner .lede {
+    display: none;
+  }
+  #dex .kpis {
+    gap: 6px;
+  }
+  #dex .kpis span {
+    padding: 4px 10px;
+    font-size: 12.5px;
+  }
+
+  #dex .controls {
+    flex-wrap: wrap;
+    position: sticky;
+    top: calc(env(safe-area-inset-top, 0px) + var(--top-h, 56px));
+    z-index: 10;
+    margin: 0 -14px 12px;
+    padding: 8px 14px;
+    gap: 8px;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  #dex .search {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 44px;
+  }
+  #dex .search input {
+    min-width: 0;
+  }
+  .ftoggle {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--sheet);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+  }
+  .ftoggle[aria-expanded='true'] {
+    border-color: var(--ember);
+    color: var(--ember);
+  }
+  .fcount {
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--ember);
+    color: #fff;
+    font-size: 12px;
+    display: grid;
+    place-items: center;
+  }
+  .filters {
+    display: none;
+    flex-basis: 100%;
+    gap: 8px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .filters[data-open] {
+    display: grid;
+  }
+  .filters .sel,
+  .filters .chk {
+    width: 100%;
+    height: 44px;
+    font-size: 13.5px;
+  }
+  .filters .chk {
+    padding: 0 12px;
+    line-height: 1.15;
+  }
+
+  #dex .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  #dex .card .art {
+    height: 96px;
+  }
+  #dex .card .art .emb {
+    width: 70px;
+    height: 70px;
+  }
+  #dex .card .body {
+    padding: 8px 10px 10px;
+  }
+  #dex .card .nm {
+    font-size: 15px;
+  }
+}

@@ -12,7 +12,7 @@ import {
 import { byId, dataNum, delegate, esc, pad3 } from '@/ui/dom';
 import { percent } from '@/ui/format';
 import { typeEnvironment } from '@/ui/type-environment';
-import { typeIcon } from '@/ui/icons';
+import { statEmblem } from '@/ui/emblem';
 import { typeChips, typeColorVars } from '@/ui/type-chip';
 
 function fallbackTip(id: number, status: LegendStatus): string {
@@ -49,7 +49,7 @@ function legendCard(id: number): string {
     )
     .join('');
   const tip = legendTip(id) ?? fallbackTip(id, status);
-  return `<div class="card lcard" style="${typeColorVars(p.types)}"><span class="art"><span class="no">#${pad3(id)}</span><span class="leg">Lendário</span>${typeEnvironment(p.types[0] ?? 'normal')}<span class="emb">${typeIcon(p.types[0] ?? 'normal')}</span></span><span class="body"><span class="nm"><button class="plink" data-p="${id}">${esc(p.name)}</button></span><span class="tys">${typeChips(p.types)} <span class="leg-st ${status}">${LEGEND_STATUS_LABEL[status]}</span></span>${where}<p>${esc(tip)}</p>${status === 'trade' ? '' : oddsBlock(p.captureRate)}</span></div>`;
+  return `<div class="card lcard" style="${typeColorVars(p.types)}"><span class="art"><span class="no">#${pad3(id)}</span><span class="leg">Lendário</span>${typeEnvironment(p.types[0] ?? 'normal')}<span class="emb">${statEmblem(p.baseStats)}</span></span><span class="body"><span class="nm"><button class="plink" data-p="${id}">${esc(p.name)}</button></span><span class="tys">${typeChips(p.types)} <span class="leg-st ${status}">${LEGEND_STATUS_LABEL[status]}</span></span>${where}<p>${esc(tip)}</p>${status === 'trade' ? '' : oddsBlock(p.captureRate)}</span></div>`;
 }
 
 function render(): void {

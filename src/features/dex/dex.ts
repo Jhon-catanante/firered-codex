@@ -60,7 +60,35 @@ function statLine(id: number, sort: Sort): string {
   return `${STAT_LABEL[sort]} <b>${p.baseStats[sort]}</b>`;
 }
 
+/** Quantos filtros diferentes do padrão estão ativos (exibido no botão de filtros do celular). */
+function activeFilterCount(): number {
+  return [
+    el.region().value !== 'kanto',
+    el.habitat().value !== '',
+    el.sort().value !== 'no',
+    el.onlyAvailable().checked,
+  ].filter(Boolean).length;
+}
+
+function updateFilterToggle(): void {
+  const n = activeFilterCount();
+  const badge = byId('fcount');
+  badge.hidden = n === 0;
+  badge.textContent = String(n);
+}
+
+function mountFilterToggle(): void {
+  const toggle = byId<HTMLButtonElement>('ftoggle');
+  const panel = byId('filters');
+  toggle.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(open));
+    panel.toggleAttribute('data-open', open);
+  });
+}
+
 export function renderDex(): void {
+  updateFilterToggle();
   const ids = filteredIds();
   const sort = el.sort().value as Sort;
   const version = store.get('version');
@@ -87,6 +115,7 @@ function renderTypeFilter(): void {
 
 export function mountDex(): void {
   renderTypeFilter();
+  mountFilterToggle();
   for (const input of [el.search(), el.region(), el.habitat(), el.sort(), el.onlyAvailable()]) {
     input.addEventListener('input', renderDex);
   }
