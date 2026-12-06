@@ -5,7 +5,17 @@
 
 Guia completo de **Pokémon FireRed & LeafGreen**, com dados corrigidos para a Geração III.
 
-🔗 **https://jhon-catanante.github.io/firered-codex/**
+**Acesse:** https://jhon-catanante.github.io/firered-codex/
+
+## Por que eu fiz
+
+Os guias que eu encontrava misturavam dados de gerações diferentes: tipos que só existem a partir
+da Gen VI, habilidades que mudaram depois, golpes com a categoria física/especial moderna. Para quem
+joga FireRed de verdade, isso leva a escolhas erradas de time e de treino.
+
+Construí o FireRed Codex para resolver esse problema com dados fiéis à Geração III e, ao mesmo
+tempo, para exercitar práticas que uso no trabalho: TypeScript estrito, domínio isolado e testado,
+pipeline de dados reprodutível e CI/CD com deploy automático.
 
 ## Funcionalidades
 
@@ -20,9 +30,9 @@ Guia completo de **Pokémon FireRed & LeafGreen**, com dados corrigidos para a G
 
 TypeScript (strict) · Vite · Vitest · ESLint + Prettier · GitHub Actions · Python (pipeline de dados)
 
-Sem framework de UI: a interface é renderizada com template strings e delegação de eventos.
-Para um site de conteúdo com estado simples, isso mantém o bundle pequeno (≈ 80 KB gzip) sem
-abrir mão de tipagem e organização.
+Optei por não usar framework de UI: a interface é renderizada com template strings e delegação de
+eventos. Para um site de conteúdo com estado simples, isso mantém o bundle pequeno (≈ 80 KB gzip)
+sem abrir mão de tipagem e organização.
 
 ## Arquitetura
 
@@ -89,14 +99,18 @@ Para regerar os dados: `./data-pipeline/run_all.sh` (requer Python 3 e pandas).
 
 ## Fluxo de trabalho
 
-Branches `feat/`, `fix/`, `refactor/` e `chore/`, commits no padrão Conventional Commits e
-pull request para a `main`. O CI roda lint, tipos, testes e build em todo PR; o merge na
+Trabalho com branches `feat/`, `fix/`, `refactor/` e `chore/`, commits no padrão Conventional
+Commits e pull request para a `main`. O CI roda lint, tipos, testes e build em todo PR; o merge na
 `main` publica no GitHub Pages.
 
 ## Fontes
 
 - [PokéAPI](https://github.com/PokeAPI/pokeapi): Pokédex, golpes, encontros e evoluções.
 - [pret/pokefirered](https://github.com/pret/pokefirered): times de treinadores.
+
+## Autor
+
+**João Victor Catanante**: [GitHub](https://github.com/Jhon-catanante)
 
 ---
 
